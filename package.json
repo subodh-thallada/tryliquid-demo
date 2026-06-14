@@ -1,0 +1,23 @@
+{
+  "name": "liquid-agent",
+  "version": "1.0.0",
+  "description": "SMS AI co-invest demo agent for Liquid",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "smoke": "node scripts/smoke.js",
+    "smoke:http": "node scripts/http-smoke.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "node-cron": "^3.0.3",
+    "openai": "^4.85.1",
+    "twilio": "^5.4.4"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "users": {
+    "alex": {
+      "name": "Alex",
+      "phone": "",
+      "createdAt": "2026-06-14T00:00:00.000Z"
+    }
+  },
+  "positions": [
+    {
+      "id": "pos_eth",
+      "userId": "alex",
+      "asset": "ETH",
+      "amount": 1.2,
+      "entryPrice": 2800,
+      "currentPrice": 3420,
+      "date": "2026-05-01T13:00:00.000Z"
+    },
+    {
+      "id": "pos_sol",
+      "userId": "alex",
+      "asset": "SOL",
+      "amount": 15,
+      "entryPrice": 140,
+      "currentPrice": 168,
+      "date": "2026-05-08T13:00:00.000Z"
+    },
+    {
+      "id": "pos_btc",
+      "userId": "alex",
+      "asset": "BTC",
+      "amount": 0.05,
+      "entryPrice": 58000,
+      "currentPrice": 66500,
+      "date": "2026-05-15T13:00:00.000Z"
+    }
+  ],
+  "pendingTrades": [],
+  "trades": [
+    {
+      "id": "trade_001",
+      "userId": "alex",
+      "side": "buy",
+      "asset": "ETH",
+      "amount": 0.4,
+      "estimatedPrice": 2860,
+      "status": "filled",
+      "createdAt": "2026-05-01T13:02:00.000Z",
+      "note": "Mirrored Liquid co-invest ETH accumulation basket."
+    },
+    {
+      "id": "trade_002",
+      "userId": "alex",
+      "side": "buy",
+      "asset": "SOL",
+      "amount": 8,
+      "estimatedPrice": 142,
+      "status": "filled",
+      "createdAt": "2026-05-08T13:05:00.000Z",
+      "note": "Followed top L1 co-investor rotation."
+    }
+  ],
+  "reminders": [
+    {
+      "id": "rem_daily_9am",
+      "userId": "alex",
+      "type": "daily_brief",
+      "time": "06:39",
+      "timezone": "America/Toronto",
+      "active": true,
+      "lastSentDate": "2026-06-14",
+      "createdAt": "2026-06-14T00:00:00.000Z",
+      "updatedAt": "2026-06-14T10:37:08.776Z",
+      "lastSentAt": "2026-06-14T10:39:00.215Z"
+    }
+  ],
+  "priceAlerts": [],
+  "memory": {
+    "alex": {
+      "name": "Alex",
+      "riskTolerance": "medium-high",
+      "preferredAssets": [
+        "ETH",
+        "SOL"
+      ],
+      "timezone": "America/Toronto"
+    }
+  },
+  "conversationHistory": {
+    "alex": [
+      {
+        "role": "user",
+        "content": "Hello",
+        "at": "2026-06-14T10:33:58.940Z"
+      },
+      {
+        "role": "assistant",
+        "content": "Hi Alex! How can I assist you today?",
+        "at": "2026-06-14T10:34:02.936Z"
+      },
+      {
+        "role": "user",
+        "content": "What are my positions",
+        "at": "2026-06-14T10:35:05.302Z"
+      },
+      {
+        "role": "assistant",
+        "content": "$9,949 total, +$1,589 (+19.0%) PnL. ETH: 1.2 @ $3,420 (+$744) | SOL: 15 @ $168 (+$420) | BTC: 0.05 @ $66,500 (+$425)",
+        "at": "2026-06-14T10:35:05.322Z"
+      },
+      {
+        "role": "user",
+        "content": "Give me a reminder in 120 seconds to buy Bitcoin",
+        "at": "2026-06-14T10:36:29.666Z"
+      },
+      {
+        "role": "assistant",
+        "content": "Daily brief set for 09:00 America/Toronto. I'll text your positions then.",
+        "at": "2026-06-14T10:36:29.669Z"
+      },
+      {
+        "role": "user",
+        "content": "Nope, text me in 2 minutes",
+        "at": "2026-06-14T10:36:48.311Z"
+      },
+      {
+        "role": "assistant",
+        "content": "I can't set a reminder for 2 minutes. Would you like to set a reminder for a specific time instead?",
+        "at": "2026-06-14T10:36:50.344Z"
+      },
+      {
+        "role": "user",
+        "content": "Remind me at 6:39am",
+        "at": "2026-06-14T10:37:08.776Z"
+      },
+      {
+        "role": "assistant",
+        "content": "Daily brief set for 06:39 America/Toronto. I'll text your positions then.",
+        "at": "2026-06-14T10:37:08.776Z"
+      }
+    ]
+  }
+}
