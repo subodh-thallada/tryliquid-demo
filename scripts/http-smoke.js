@@ -20,7 +20,7 @@ async function main() {
     console.log("health", health.status, await health.text());
 
     const form = new URLSearchParams();
-    form.set("From", "+15555550123");
+    form.set("From", process.env.MY_PHONE_NUMBER || "+15555550123");
     form.set("Body", "positions");
 
     const sms = await fetch(`${baseUrl}/sms`, {
@@ -30,6 +30,15 @@ async function main() {
     });
 
     console.log("sms", sms.status, await sms.text());
+
+    form.set("Body", "Buy Bitcoin 2x leverage");
+    const followup = await fetch(`${baseUrl}/sms`, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: form
+    });
+
+    console.log("followup", followup.status, await followup.text());
   } finally {
     await new Promise((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
   }

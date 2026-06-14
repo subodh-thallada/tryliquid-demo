@@ -5,6 +5,8 @@ const DATA_PATH = process.env.LIQUID_DATA_PATH
   ? path.resolve(process.env.LIQUID_DATA_PATH)
   : path.join(__dirname, "data.json");
 const BACKUP_PATH = DATA_PATH.replace(/\.json$/i, ".backup.json");
+const DEFAULT_USER_ID = "subodh";
+const DEFAULT_USER_NAME = "Subodh";
 
 function nowIso() {
   return new Date().toISOString();
@@ -65,23 +67,57 @@ function migrate(data) {
   next.priceAlerts ||= [];
   next.memory ||= {};
   next.conversationHistory ||= {};
+  next.customCommands ||= [];
 
-  if (!next.users.alex) {
-    next.users.alex = { name: "Alex", phone: "", createdAt: nowIso() };
+  migrateUserId(next, "alex", DEFAULT_USER_ID);
+
+  if (!next.users[DEFAULT_USER_ID]) {
+    next.users[DEFAULT_USER_ID] = { name: DEFAULT_USER_NAME, phone: "", createdAt: nowIso() };
   }
-  if (!next.memory.alex) {
-    next.memory.alex = {
-      name: "Alex",
+  next.users[DEFAULT_USER_ID].name = DEFAULT_USER_NAME;
+
+  if (!next.memory[DEFAULT_USER_ID]) {
+    next.memory[DEFAULT_USER_ID] = {
+      name: DEFAULT_USER_NAME,
       riskTolerance: "medium-high",
       preferredAssets: ["ETH", "SOL"],
       timezone: "America/Toronto"
     };
   }
-  if (!next.conversationHistory.alex) {
-    next.conversationHistory.alex = [];
+  next.memory[DEFAULT_USER_ID].name = DEFAULT_USER_NAME;
+
+  if (!next.conversationHistory[DEFAULT_USER_ID]) {
+    next.conversationHistory[DEFAULT_USER_ID] = [];
   }
+  next.conversationHistory[DEFAULT_USER_ID] = next.conversationHistory[DEFAULT_USER_ID].map((message) => ({
+    ...message,
+    content: String(message.content || "").replace(/\bAlex\b/g, DEFAULT_USER_NAME)
+  }));
 
   return next;
+}
+
+function migrateUserId(data, fromUserId, toUserId) {
+  if (fromUserId === toUserId || !data.users?.[fromUserId]) return;
+
+  data.users[toUserId] ||= { ...data.users[fromUserId], name: DEFAULT_USER_NAME };
+  delete data.users[fromUserId];
+
+  if (data.memory?.[fromUserId]) {
+    data.memory[toUserId] ||= data.memory[fromUserId];
+    delete data.memory[fromUserId];
+  }
+
+  if (data.conversationHistory?.[fromUserId]) {
+    data.conversationHistory[toUserId] ||= data.conversationHistory[fromUserId];
+    delete data.conversationHistory[fromUserId];
+  }
+
+  for (const collection of ["positions", "pendingTrades", "trades", "reminders", "priceAlerts", "customCommands"]) {
+    for (const item of data[collection] || []) {
+      if (item.userId === fromUserId) item.userId = toUserId;
+    }
+  }
 }
 
 function getUserIdForPhone(data, phone) {
@@ -90,12 +126,39 @@ function getUserIdForPhone(data, phone) {
   if (match) return match[0];
 
   const configuredPhone = normalizePhone(process.env.MY_PHONE_NUMBER || "");
-  if (!configuredPhone || configuredPhone === normalized) return "alex";
+  if (!configuredPhone || configuredPhone === normalized) return DEFAULT_USER_ID;
   return null;
+}
+
+function getUserIdForTelegram(data, chatId) {
+  const normalized = normalizeTelegramChatId(chatId);
+  if (!normalized) return null;
+
+  const match = Object.entries(data.users).find(([, user]) => normalizeTelegramChatId(user.telegramChatId) === normalized);
+  if (match) return match[0];
+
+  const defaultChatId = normalizeTelegramChatId(data.users[DEFAULT_USER_ID]?.telegramChatId);
+  if (defaultChatId) return defaultChatId === normalized ? DEFAULT_USER_ID : null;
+
+  const configuredChatId = normalizeTelegramChatId(process.env.TELEGRAM_CHAT_ID || "");
+  if (!configuredChatId || configuredChatId === normalized) return DEFAULT_USER_ID;
+  return null;
+}
+
+function assignTelegramChatId(data, userId, chatId) {
+  const normalized = normalizeTelegramChatId(chatId);
+  if (!normalized || !data.users[userId]) return data.users[userId] || null;
+  data.users[userId].telegramChatId = normalized;
+  data.users[userId].updatedAt = nowIso();
+  return data.users[userId];
 }
 
 function normalizePhone(phone) {
   return String(phone || "").replace(/[^\d+]/g, "");
+}
+
+function normalizeTelegramChatId(chatId) {
+  return String(chatId || "").trim();
 }
 
 function getMemory(data, userId) {
@@ -259,6 +322,43 @@ function updateMemory(data, userId, patch) {
   return data.memory[userId];
 }
 
+function addCustomReminder(data, userId, reminder) {
+  const item = {
+    id: `custom_rem_${Date.now()}`,
+    userId,
+    type: "custom",
+    dueAt: reminder.dueAt,
+    text: reminder.text,
+    timezone: reminder.timezone || null,
+    active: true,
+    createdAt: nowIso()
+  };
+  data.reminders.push(item);
+  return item;
+}
+
+function addCustomCommand(data, userId, command) {
+  data.customCommands ||= [];
+  const item = {
+    id: `cmd_${Date.now()}`,
+    userId,
+    trigger: command.trigger.toLowerCase(),
+    response: command.response,
+    active: true,
+    createdAt: nowIso()
+  };
+  data.customCommands.push(item);
+  return item;
+}
+
+function findCustomCommand(data, userId, body) {
+  const text = String(body || "").trim().toLowerCase();
+  return (data.customCommands || []).find((command) => {
+    if (!command.active || command.userId !== userId) return false;
+    return text === command.trigger || text.includes(command.trigger);
+  });
+}
+
 function getCurrentPrice(data, userId, asset) {
   const position = data.positions.find(
     (item) => item.userId === userId && item.asset.toUpperCase() === String(asset).toUpperCase()
@@ -270,6 +370,8 @@ module.exports = {
   readData,
   writeData,
   getUserIdForPhone,
+  getUserIdForTelegram,
+  assignTelegramChatId,
   getMemory,
   getPositions,
   getTrades,
@@ -284,6 +386,11 @@ module.exports = {
   deactivateReminders,
   addPriceAlert,
   updateMemory,
+  addCustomReminder,
+  addCustomCommand,
+  findCustomCommand,
   getCurrentPrice,
-  nowIso
+  nowIso,
+  DEFAULT_USER_ID,
+  DEFAULT_USER_NAME
 };

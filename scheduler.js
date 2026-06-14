@@ -2,35 +2,47 @@ const cron = require("node-cron");
 const agent = require("./agent");
 const store = require("./store");
 
-function startScheduler({ sendSms }) {
+function startScheduler({ sendSms, sendTelegram } = {}) {
   cron.schedule("* * * * *", async () => {
-    await runReminderTick(sendSms);
+    await runReminderTick(sendSms, new Date(), { sendTelegram });
   });
 
   cron.schedule("*/15 * * * *", async () => {
-    await runPriceAlertTick(sendSms);
+    await runPriceAlertTick(sendSms, { sendTelegram });
   });
 
   console.log("Scheduler active: reminders every minute, price alerts every 15 minutes.");
 }
 
-async function runReminderTick(sendSms, date = new Date()) {
+async function runReminderTick(sendSms, date = new Date(), { sendTelegram } = {}) {
   const data = store.readData();
   let changed = false;
 
   for (const reminder of data.reminders.filter((item) => item.active)) {
+    if (reminder.type === "custom") {
+      if (!reminder.dueAt || new Date(reminder.dueAt).getTime() > date.getTime()) continue;
+
+      const user = data.users[reminder.userId];
+      if (!canReachUser(user, { sendSms, sendTelegram })) continue;
+
+      await sendUserMessage(user, `Reminder: ${reminder.text}`, { sendSms, sendTelegram });
+      reminder.active = false;
+      reminder.sentAt = date.toISOString();
+      changed = true;
+      continue;
+    }
+
     const local = localDateParts(date, reminder.timezone || "America/Toronto");
     if (!isReminderDue(reminder, local)) continue;
 
     const user = data.users[reminder.userId];
-    if (!user?.phone && !process.env.MY_PHONE_NUMBER) continue;
+    if (!canReachUser(user, { sendSms, sendTelegram })) continue;
 
-    const to = user?.phone || process.env.MY_PHONE_NUMBER;
     const message = reminder.type === "weekly_pnl"
       ? weeklyMessage(data, reminder.userId)
       : await agent.generatePortfolioBrief(reminder.userId);
 
-    await sendSms(to, message);
+    await sendUserMessage(user, message, { sendSms, sendTelegram });
     reminder.lastSentDate = local.date;
     reminder.lastSentAt = date.toISOString();
     changed = true;
@@ -39,7 +51,7 @@ async function runReminderTick(sendSms, date = new Date()) {
   if (changed) store.writeData(data);
 }
 
-async function runPriceAlertTick(sendSms) {
+async function runPriceAlertTick(sendSms, { sendTelegram } = {}) {
   const data = store.readData();
   let changed = false;
 
@@ -51,16 +63,38 @@ async function runPriceAlertTick(sendSms) {
     if (!crossed) continue;
 
     const user = data.users[alert.userId];
-    const to = user?.phone || process.env.MY_PHONE_NUMBER;
-    if (!to) continue;
+    if (!canReachUser(user, { sendSms, sendTelegram })) continue;
 
-    await sendSms(to, `${alert.asset} alert: demo price is ${formatMoney(price)}, crossed ${alert.operator} ${formatMoney(alert.targetPrice)}.`);
+    await sendUserMessage(user, `${alert.asset} alert: demo price is ${formatMoney(price)}, crossed ${alert.operator} ${formatMoney(alert.targetPrice)}.`, { sendSms, sendTelegram });
     alert.active = false;
     alert.lastTriggeredAt = new Date().toISOString();
     changed = true;
   }
 
   if (changed) store.writeData(data);
+}
+
+function canReachUser(user, transports) {
+  return Boolean(resolveTelegramChatId(user, transports) || resolveSmsNumber(user, transports));
+}
+
+async function sendUserMessage(user, message, transports) {
+  const telegramChatId = resolveTelegramChatId(user, transports);
+  if (telegramChatId) return transports.sendTelegram(telegramChatId, message);
+
+  const smsNumber = resolveSmsNumber(user, transports);
+  if (smsNumber) return transports.sendSms(smsNumber, message);
+  return null;
+}
+
+function resolveTelegramChatId(user, { sendTelegram } = {}) {
+  if (!sendTelegram) return "";
+  return user?.telegramChatId || process.env.TELEGRAM_CHAT_ID || "";
+}
+
+function resolveSmsNumber(user, { sendSms } = {}) {
+  if (!sendSms) return "";
+  return user?.phone || process.env.MY_PHONE_NUMBER || "";
 }
 
 function isReminderDue(reminder, local) {

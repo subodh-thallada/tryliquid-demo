@@ -1,15 +1,17 @@
 {
   "users": {
-    "alex": {
-      "name": "Alex",
+    "subodh": {
+      "name": "Subodh",
       "phone": "",
-      "createdAt": "2026-06-14T00:00:00.000Z"
+      "createdAt": "2026-06-14T00:00:00.000Z",
+      "telegramChatId": "7198367529",
+      "updatedAt": "2026-06-14T20:42:35.518Z"
     }
   },
   "positions": [
     {
       "id": "pos_eth",
-      "userId": "alex",
+      "userId": "subodh",
       "asset": "ETH",
       "amount": 1.2,
       "entryPrice": 2800,
@@ -18,7 +20,7 @@
     },
     {
       "id": "pos_sol",
-      "userId": "alex",
+      "userId": "subodh",
       "asset": "SOL",
       "amount": 15,
       "entryPrice": 140,
@@ -27,7 +29,7 @@
     },
     {
       "id": "pos_btc",
-      "userId": "alex",
+      "userId": "subodh",
       "asset": "BTC",
       "amount": 0.05,
       "entryPrice": 58000,
@@ -39,7 +41,7 @@
   "trades": [
     {
       "id": "trade_001",
-      "userId": "alex",
+      "userId": "subodh",
       "side": "buy",
       "asset": "ETH",
       "amount": 0.4,
@@ -50,7 +52,7 @@
     },
     {
       "id": "trade_002",
-      "userId": "alex",
+      "userId": "subodh",
       "side": "buy",
       "asset": "SOL",
       "amount": 8,
@@ -63,21 +65,32 @@
   "reminders": [
     {
       "id": "rem_daily_9am",
-      "userId": "alex",
+      "userId": "subodh",
       "type": "daily_brief",
-      "time": "06:39",
+      "time": "09:00",
       "timezone": "America/Toronto",
       "active": true,
       "lastSentDate": "2026-06-14",
       "createdAt": "2026-06-14T00:00:00.000Z",
-      "updatedAt": "2026-06-14T10:37:08.776Z",
+      "updatedAt": "2026-06-14T17:43:34.089Z",
       "lastSentAt": "2026-06-14T10:39:00.215Z"
+    },
+    {
+      "id": "custom_buy_bitcoin_1345",
+      "userId": "subodh",
+      "type": "custom",
+      "dueAt": "2026-06-14T17:45:00.000Z",
+      "text": "Buy bitcoin",
+      "timezone": "America/Toronto",
+      "active": false,
+      "createdAt": "2026-06-14T17:43:34.089Z",
+      "note": "Recovered from the earlier daily-brief misclassification."
     }
   ],
   "priceAlerts": [],
   "memory": {
-    "alex": {
-      "name": "Alex",
+    "subodh": {
+      "name": "Subodh",
       "riskTolerance": "medium-high",
       "preferredAssets": [
         "ETH",
@@ -87,7 +100,7 @@
     }
   },
   "conversationHistory": {
-    "alex": [
+    "subodh": [
       {
         "role": "user",
         "content": "Hello",
@@ -95,7 +108,7 @@
       },
       {
         "role": "assistant",
-        "content": "Hi Alex! How can I assist you today?",
+        "content": "Hi Subodh! How can I assist you today?",
         "at": "2026-06-14T10:34:02.936Z"
       },
       {
@@ -137,7 +150,238 @@
         "role": "assistant",
         "content": "Daily brief set for 06:39 America/Toronto. I'll text your positions then.",
         "at": "2026-06-14T10:37:08.776Z"
+      },
+      {
+        "role": "user",
+        "content": "Hello, suggest me a trade for spacex ipo",
+        "at": "2026-06-14T17:36:50.173Z"
+      },
+      {
+        "role": "assistant",
+        "content": "I can't provide specific trade recommendations, especially for IPOs like SpaceX. However, if you're interested in investing in related sectors or assets, I can help you explore options. Let me know!",
+        "at": "2026-06-14T17:36:52.162Z"
+      },
+      {
+        "role": "user",
+        "content": "Buy Bitcoin on 2x leverage and sell when it hits 84000usd",
+        "at": "2026-06-14T17:37:35.279Z"
+      },
+      {
+        "role": "assistant",
+        "content": "To confirm: You want to buy Bitcoin on 2x leverage and set a sell order at $84,000. Please specify the amount you'd like to buy.",
+        "at": "2026-06-14T17:37:37.607Z"
+      },
+      {
+        "role": "user",
+        "content": "Hello",
+        "at": "2026-06-14T17:38:29.220Z"
+      },
+      {
+        "role": "assistant",
+        "content": "Hi Subodh - I can track positions, make fake Liquid trade setups, odds, and reminders.",
+        "at": "2026-06-14T17:38:29.221Z"
+      },
+      {
+        "role": "user",
+        "content": "Buy Bitcoin on 2x leverage and sell when it hits 84000usd",
+        "at": "2026-06-14T17:38:58.922Z"
+      },
+      {
+        "role": "assistant",
+        "content": "Please confirm the amount of Bitcoin you'd like to buy on 2x leverage.",
+        "at": "2026-06-14T17:39:00.190Z"
+      },
+      {
+        "role": "user",
+        "content": "What are all my positions",
+        "at": "2026-06-14T17:42:50.672Z"
+      },
+      {
+        "role": "assistant",
+        "content": "$9,949 total, +$1,589 (+19.0%) PnL. ETH: 1.2 @ $3,420 (+$744) | SOL: 15 @ $168 (+$420) | BTC: 0.05 @ $66,500 (+$425)",
+        "at": "2026-06-14T17:42:50.690Z"
+      },
+      {
+        "role": "user",
+        "content": "Buy Bitcoin 2x leverage",
+        "at": "2026-06-14T17:42:58.860Z"
+      },
+      {
+        "role": "assistant",
+        "content": "Please specify the amount of Bitcoin you'd like to buy on 2x leverage.",
+        "at": "2026-06-14T17:43:01.042Z"
+      },
+      {
+        "role": "user",
+        "content": "Make a reminder for 1:45pm to buy bitcoin",
+        "at": "2026-06-14T17:43:34.087Z"
+      },
+      {
+        "role": "assistant",
+        "content": "Reminder set: at 13:45 America/Toronto - Buy bitcoin",
+        "at": "2026-06-14T17:43:34.089Z"
+      },
+      {
+        "role": "user",
+        "content": "Buy Bitcoin on 2x leverage",
+        "at": "2026-06-14T18:00:31.776Z"
+      },
+      {
+        "role": "assistant",
+        "content": "Got it: BTC 2x leverage. What size should I use? Example: \"$50 BTC 2x\" or \"0.01 BTC 2x\".",
+        "at": "2026-06-14T18:00:31.779Z"
+      },
+      {
+        "role": "user",
+        "content": "0.01btc, 3x leverage actually",
+        "at": "2026-06-14T18:00:45.631Z"
+      },
+      {
+        "role": "assistant",
+        "content": "To confirm: You want to buy 0.01 BTC on 3x leverage. Should I proceed with this trade?",
+        "at": "2026-06-14T18:00:48.433Z"
+      },
+      {
+        "role": "user",
+        "content": "Yes",
+        "at": "2026-06-14T18:00:54.333Z"
+      },
+      {
+        "role": "assistant",
+        "content": "I can't execute trades directly. Please place the order for 0.01 BTC on 3x leverage through your Liquid account. Let me know if you need any help!",
+        "at": "2026-06-14T18:00:55.986Z"
+      },
+      {
+        "role": "user",
+        "content": "help",
+        "at": "2026-06-14T18:20:23.193Z"
+      },
+      {
+        "role": "assistant",
+        "content": "Try: positions, buy 0.5 ETH, odds Knicks vs Spurs, research Anthropic trade, remind me in 2 minutes to trade NBA, or when I say gm reply GM Subodh.",
+        "at": "2026-06-14T18:20:23.193Z"
+      },
+      {
+        "role": "user",
+        "content": "But 0.05 btc but at 7x leverage",
+        "at": "2026-06-14T18:20:47.449Z"
+      },
+      {
+        "role": "assistant",
+        "content": "BTC: 0.05 worth $3,325. Entry $58,000, now $66,500. PnL +$425 (+14.7%).",
+        "at": "2026-06-14T18:20:47.501Z"
+      },
+      {
+        "role": "user",
+        "content": "Buy 0.05btc but at 7x leverage",
+        "at": "2026-06-14T18:21:09.579Z"
+      },
+      {
+        "role": "assistant",
+        "content": "To confirm: You want to buy 0.05 BTC on 7x leverage. Should I proceed with this trade?",
+        "at": "2026-06-14T18:21:12.211Z"
+      },
+      {
+        "role": "user",
+        "content": "Yes",
+        "at": "2026-06-14T18:21:15.313Z"
+      },
+      {
+        "role": "assistant",
+        "content": "I can't execute trades directly. Please place the order for 0.05 BTC on 7x leverage through your Liquid account. Let me know if you need any assistance!",
+        "at": "2026-06-14T18:21:17.617Z"
+      },
+      {
+        "role": "user",
+        "content": "Show me my whole portfolio",
+        "at": "2026-06-14T18:42:43.562Z"
+      },
+      {
+        "role": "assistant",
+        "content": "### Portfolio Overview - **Total Value:** $9,949 - **Total Invested:** $8,360 - **PnL:** $1,589 (+19.01%) ### Positions 1. **ETH** - Amount: 1.2 - Entry Price: $2,800 - Current Price: $3,420 - Value: $4,104 - PnL: $744 (+22.14%) 2. **SOL** - Amount: 15 - Entry Price: $140 -",
+        "at": "2026-06-14T18:42:47.161Z"
+      },
+      {
+        "role": "user",
+        "content": "Show me my whole portfolio",
+        "at": "2026-06-14T18:48:31.426Z"
+      },
+      {
+        "role": "assistant",
+        "content": "Portfolio Overview\n\nTotal Value: $9,949\nTotal Invested: $8,360\nPnL: +$1,589 (+19.01%)\n\nPositions\n\n1. ETH\nAmount: 1.2\nEntry Price: $2,800\nCurrent Price: $3,420\nValue: $4,104\nPnL: +$744 (+22.14%)\n\n2. SOL\nAmount: 15\nEntry Price: $140\nCurrent Price: $168\nValue: $2,520\nPnL: +$420 (+20.00%)\n\n3. BTC\nAmount: 0.05\nEntry Price: $58,000\nCurrent Price: $66,500\nValue: $3,325\nPnL: +$425 (+14.66%)",
+        "at": "2026-06-14T18:48:31.485Z"
+      },
+      {
+        "role": "user",
+        "content": "hello",
+        "at": "2026-06-14T18:54:11.294Z"
+      },
+      {
+        "role": "assistant",
+        "content": "Hi Subodh - I can track positions, make fake Liquid trade setups, odds, and reminders.",
+        "at": "2026-06-14T18:54:11.294Z"
+      },
+      {
+        "role": "user",
+        "content": "what's my positions",
+        "at": "2026-06-14T18:54:18.521Z"
+      },
+      {
+        "role": "assistant",
+        "content": "Portfolio Overview\n\nTotal Value: $9,949\nTotal Invested: $8,360\nPnL: +$1,589 (+19.01%)\n\nPositions\n\n1. ETH\nAmount: 1.2\nEntry Price: $2,800\nCurrent Price: $3,420\nValue: $4,104\nPnL: +$744 (+22.14%)\n\n2. SOL\nAmount: 15\nEntry Price: $140\nCurrent Price: $168\nValue: $2,520\nPnL: +$420 (+20.00%)\n\n3. BTC\nAmount: 0.05\nEntry Price: $58,000\nCurrent Price: $66,500\nValue: $3,325\nPnL: +$425 (+14.66%)",
+        "at": "2026-06-14T18:54:18.530Z"
+      },
+      {
+        "role": "user",
+        "content": "Show me my whole portfolio",
+        "at": "2026-06-14T18:55:24.421Z"
+      },
+      {
+        "role": "assistant",
+        "content": "Portfolio Overview\n\nTotal Value: $9,949\nTotal Invested: $8,360\nPnL: +$1,589 (+19.01%)\n\nPositions\n\n1. ETH\nAmount: 1.2\nEntry Price: $2,800\nCurrent Price: $3,420\nValue: $4,104\nPnL: +$744 (+22.14%)\n\n2. SOL\nAmount: 15\nEntry Price: $140\nCurrent Price: $168\nValue: $2,520\nPnL: +$420 (+20.00%)\n\n3. BTC\nAmount: 0.05\nEntry Price: $58,000\nCurrent Price: $66,500\nValue: $3,325\nPnL: +$425 (+14.66%)",
+        "at": "2026-06-14T18:55:24.458Z"
+      },
+      {
+        "role": "user",
+        "content": "Show me my whole portfolio",
+        "at": "2026-06-14T18:55:42.213Z"
+      },
+      {
+        "role": "assistant",
+        "content": "Portfolio Overview\n\nTotal Value: $9,949\nTotal Invested: $8,360\nPnL: +$1,589 (+19.01%)\n\nPositions\n\n1. ETH\nAmount: 1.2\nEntry Price: $2,800\nCurrent Price: $3,420\nValue: $4,104\nPnL: +$744 (+22.14%)\n\n2. SOL\nAmount: 15\nEntry Price: $140\nCurrent Price: $168\nValue: $2,520\nPnL: +$420 (+20.00%)\n\n3. BTC\nAmount: 0.05\nEntry Price: $58,000\nCurrent Price: $66,500\nValue: $3,325\nPnL: +$425 (+14.66%)",
+        "at": "2026-06-14T18:55:42.277Z"
+      },
+      {
+        "role": "user",
+        "content": "what's my position",
+        "at": "2026-06-14T18:56:11.039Z"
+      },
+      {
+        "role": "assistant",
+        "content": "Portfolio Overview\n\nTotal Value: $9,949\nTotal Invested: $8,360\nPnL: +$1,589 (+19.01%)\n\nPositions\n\n1. ETH\nAmount: 1.2\nEntry Price: $2,800\nCurrent Price: $3,420\nValue: $4,104\nPnL: +$744 (+22.14%)\n\n2. SOL\nAmount: 15\nEntry Price: $140\nCurrent Price: $168\nValue: $2,520\nPnL: +$420 (+20.00%)\n\n3. BTC\nAmount: 0.05\nEntry Price: $58,000\nCurrent Price: $66,500\nValue: $3,325\nPnL: +$425 (+14.66%)",
+        "at": "2026-06-14T18:56:11.074Z"
+      },
+      {
+        "role": "user",
+        "content": "buy bitcoin at 2x leverage",
+        "at": "2026-06-14T20:42:14.124Z"
+      },
+      {
+        "role": "assistant",
+        "content": "Got it: BTC 2x leverage. What size should I use? Example: \"$50 BTC 2x\" or \"0.01 BTC 2x\".",
+        "at": "2026-06-14T20:42:14.126Z"
+      },
+      {
+        "role": "user",
+        "content": "buy $50btc at 7x leverage actually",
+        "at": "2026-06-14T20:42:35.518Z"
+      },
+      {
+        "role": "assistant",
+        "content": "Just to confirm: You want to buy $50 worth of BTC at 7x leverage. Should I proceed with this trade?",
+        "at": "2026-06-14T20:42:37.767Z"
       }
     ]
-  }
+  },
+  "customCommands": []
 }

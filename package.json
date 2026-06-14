@@ -6,9 +6,14 @@
   "type": "commonjs",
   "scripts": {
     "start": "node server.js",
+    "sms": "node server.js",
+    "telegram": "node telegram.js",
+    "telegram:setup": "node scripts/telegram-setup.js",
     "dev": "node server.js",
     "smoke": "node scripts/smoke.js",
-    "smoke:http": "node scripts/http-smoke.js"
+    "smoke:http": "node scripts/http-smoke.js",
+    "smoke:reminder": "node scripts/reminder-smoke.js",
+    "smoke:telegram": "node scripts/telegram-smoke.js"
   },
   "dependencies": {
     "dotenv": "^16.4.7",

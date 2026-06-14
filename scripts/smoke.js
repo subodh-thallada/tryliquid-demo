@@ -14,9 +14,16 @@ const server = require("../server");
 async function main() {
   const from = process.env.MY_PHONE_NUMBER || "+15555550123";
   const messages = [
+    "Hello",
     "positions",
+    "Buy Bitcoin 2x leverage",
     "buy 0.5 ETH",
-    "remind me daily at 9am",
+    "What are the odds for knicks vs Spurs looking like",
+    "Research what's happening with Anthropic right now and suggest a good trade for me.",
+    "when I say nba edge reply Knicks YES under 64%, Spurs spread over 40%.",
+    "nba edge",
+    "make a reminder in 2 minutes to trade on the nba game",
+    "Make a reminder for 1:45pm to buy bitcoin",
     "alert me if BTC < 60000",
     "trade history"
   ];
